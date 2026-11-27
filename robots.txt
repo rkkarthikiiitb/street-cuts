@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://USERNAME.github.io/street-cuts/sitemap.xml
+Sitemap: https://rkkarthikiiitb.github.io/street-cuts/sitemap.xml

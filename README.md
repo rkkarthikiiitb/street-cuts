@@ -32,7 +32,7 @@ CREDITS.md          Photo, font and logo credits
 1. Create a new public repo on GitHub, e.g. `street-cuts`.
 2. Push this folder to it:
    ```bash
-   git remote add origin https://github.com/USERNAME/street-cuts.git
+   git remote add origin https://github.com/rkkarthikiiitb/street-cuts.git
    git push -u origin main
    ```
 3. On GitHub, open **Settings → Pages**. Under **Build and deployment**, set **Source: Deploy from a branch**,
