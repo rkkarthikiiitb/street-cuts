@@ -96,7 +96,7 @@
     return s.vanPrice != null ? s.vanPrice : s.price + ((MODES.van && MODES.van.premium) || 0);
   }
   var enabledModes = ["van", "shop"].filter(function (m) { return MODES[m] && MODES[m].enabled !== false; });
-  function modeLabel(m) { return m === "van" ? "Mobile van (we come to you)" : "At the shop, " + C.address.line1 + ", " + C.address.line2; }
+  function modeLabel(m) { return m === "van" ? "Mobile van (Ben comes to you)" : "Coming to the van, " + C.address.line1 + ", " + C.address.line2; }
 
   /* ---------------- state ---------------- */
   var state = { step: 1, mode: null, service: null, date: null, time: null, done: null };
@@ -131,7 +131,7 @@
     bar.forEach(function (s, i) { s.className = state.done || i + 1 < cur ? "done" : (i + 1 === cur ? "active" : ""); });
     nowEl.innerHTML = state.done ? "<strong>Confirmed</strong>" : "Step " + cur + " of " + N + ": <strong>" + STEPS[cur - 1] + "</strong>";
     var rows = [];
-    if (state.mode) rows.push(["Where", state.mode === "van" ? "Mobile van" : "At the shop"]);
+    if (state.mode) rows.push(["Where", state.mode === "van" ? "Mobile van (Ben comes to you)" : "Coming to the van"]);
     if (state.service && state.mode) rows.push(["Service", esc(state.service.name) + " &middot; " + money(priceFor(state.service))]);
     if (state.date && state.time != null && state.step > 3) rows.push(["Time", prettyDate(state.date) + ", " + t12(state.time)]);
     sumEl.innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join("");
@@ -147,7 +147,7 @@
   }
   function picked() {
     var c = [];
-    if (state.mode) c.push(state.mode === "van" ? "Mobile van" : "At the shop");
+    if (state.mode) c.push(state.mode === "van" ? "Mobile van (Ben comes to you)" : "Coming to the van");
     if (state.service && state.step > 2) c.push(esc(state.service.name) + " &middot; " + state.service.duration + " min &middot; " + money(priceFor(state.service)));
     return c.length ? '<div class="picked">' + c.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "";
   }
@@ -218,7 +218,7 @@
   }
   function isDemo() { return endpoint() === "demo"; }
   function summaryDL(b) {
-    return '<dl class="summary"><dt>Where</dt><dd>' + (b.mode === "van" ? "Mobile van" + (b.address ? "<br>" + esc(b.address) : "") : "At the shop<br>" + esc(C.address.line1) + ", " + esc(C.address.line2)) + "</dd>" +
+    return '<dl class="summary"><dt>Where</dt><dd>' + (b.mode === "van" ? "Mobile van" + (b.address ? "<br>" + esc(b.address) : "") : "Coming to the van<br>" + esc(C.address.line1) + ", " + esc(C.address.line2)) + "</dd>" +
       "<dt>Service</dt><dd>" + esc(b.serviceName) + "</dd>" +
       "<dt>When</dt><dd>" + prettyDate(b.date, true) + "<br>" + t12(b.start) + " – " + t12(b.end) + "</dd><dt>Price</dt><dd>" + money(b.price) + (b.mode === "van" ? " <small>(van price)</small>" : "") + "</dd></dl>";
   }
@@ -233,6 +233,7 @@
         : (isDemo() ? '<p class="alert alert-demo" role="note"><strong>Demo mode.</strong> No booking form is connected yet, so this request is only saved in this browser and the shop won\'t receive it. (Set <code>bookingEndpoint</code> in config.js.)</p>' : "")) +
       '<div class="alert alert-error" data-form-error hidden></div>' +
       '<form novalidate data-form><div class="form-grid">' +
+      (van ? "" : '<p class="step-lede">Make your way to <strong>' + esc(C.address.line1) + ", " + esc(C.address.line2) + "</strong>. No address needed.</p>") +
       (van ? field("address", "Address for the van", "text", 'autocomplete="street-address" maxlength="200" required placeholder="Street, suburb"', "full", "We'll park out front. Add parking tips in the notes.") : "") +
       field("name", "Your name", "text", 'autocomplete="name" required', "") +
       field("phone", "Mobile number", "tel", 'autocomplete="tel" inputmode="tel" required', "") +
@@ -407,7 +408,7 @@
     var L = [
       "Hi Ben, I'd like to book with " + C.shopName + ":",
       "",
-      "Where: " + (b.mode === "van" ? "Mobile van (please come to me)" : "At the shop (" + C.address.line1 + ", " + C.address.line2 + ")"),
+      "Where: " + (b.mode === "van" ? "Mobile van (please come to me)" : "Coming to the van (" + C.address.line1 + ", " + C.address.line2 + ")"),
       "Service: " + b.serviceName,
       "Price: " + money(b.price) + (b.mode === "van" ? " (van price)" : ""),
       "Date: " + prettyDate(b.date, true),
@@ -426,7 +427,7 @@
     var ep = endpoint(); if (ep === "demo") return null;
     var when = prettyDate(b.date, true);
     var fields = {
-      mode: b.mode === "van" ? "Mobile van" : "At the shop",
+      mode: b.mode === "van" ? "Mobile van (Ben comes to you)" : "Coming to the van",
       service: b.serviceName,
       date: when,
       time: t12(b.start) + " – " + t12(b.end) + " (Melbourne time)",
@@ -463,7 +464,7 @@
     var b = state.done, start = shopToUTC(b.date, b.start), end = shopToUTC(b.date, b.end);
     var title = b.serviceName + " with Ben, " + C.shopName;
     var where = b.mode === "van" && b.address ? b.address : (C.address.line1 + ", " + C.address.line2);
-    var desc = (b.mode === "van" ? "Mobile van visit. " : "At the shop. ") + b.serviceName + " (" + b.duration + " min, " + money(b.price) + ") with Ben. Need to change it? Call or text " + C.phone + ".";
+    var desc = (b.mode === "van" ? "Mobile van visit. " : "At the van, 16 Gingera St. ") + b.serviceName + " (" + b.duration + " min, " + money(b.price) + ") with Ben. Need to change it? Call or text " + C.phone + ".";
     var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Street Cuts//Booking//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
       "UID:" + Date.now() + "-" + Math.random().toString(36).slice(2) + "@street-cuts", "DTSTAMP:" + icsStamp(new Date()),
       "DTSTART:" + icsStamp(start), "DTEND:" + icsStamp(end), "SUMMARY:" + icsEsc(title), "LOCATION:" + icsEsc(where), "DESCRIPTION:" + icsEsc(desc),

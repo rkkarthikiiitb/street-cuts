@@ -63,14 +63,14 @@ window.STREET_CUTS_CONFIG = {
   modes: {
     van: {
       enabled: true,
-      title: "Come to me (mobile van)",
+      title: "Ben comes to me (mobile van)",
       sub: "Ben's mobile barber van comes to your door. Van prices apply.",
       premium: 25           // EXAMPLE: added to each standard price unless a service sets vanPrice
     },
     shop: {
       enabled: true,
-      title: "I'll come to you (Truganina)",
-      sub: "Pull up at 16 Gingera St, Truganina. Standard prices."
+      title: "I'll come to the van (Truganina)",
+      sub: "Make your way to 16 Gingera St, Truganina. Standard prices."
     }
   },
 
