@@ -15,7 +15,7 @@ window.STREET_CUTS_CONFIG = {
   // "MOBILE BARBER – Mt Atkinson & surrounds" offering "Fades | Classic Cuts | Beard Trims".
   // NOTE: the Instagram bio spells the brand "STREET CUTZ"; this site uses "Street Cuts".
   ownerName: "Ben",                            // from Instagram (display name)
-  mobileService: true,                         // from Instagram bio ("Mobile Barber"); set false if clients come to a fixed shop
+  mobileService: true,                         // from Instagram bio ("Mobile Barber"); the mobile van option below
   serviceArea: ["Mt Atkinson", "Truganina", "Tarneit", "Deanside", "Caroline Springs", "Ravenhall"],
 
   // Shows a slim "example content" banner across the top of every page.
@@ -23,20 +23,23 @@ window.STREET_CUTS_CONFIG = {
   demoBanner: true,
 
   // Contact details. Lines marked EXAMPLE are placeholders; lines marked "from Instagram" are public info.
+  // Shop address: supplied by the owner (Ben's location, "At the shop" bookings).
   address: {
-    line1: "EXAMPLE: street address to come",  // EXAMPLE, still to supply
-    line2: "Mt Atkinson (Truganina) VIC 3029", // Mt Atkinson is officially part of Truganina, postcode 3029
+    line1: "16 Gingera St",
+    line2: "Truganina VIC 3029",
     // Link for the "Get directions" button (any Google Maps URL works).
-    directionsUrl: "",                          // e.g. "https://maps.google.com/?q=..."
-    // Google Maps -> Share -> Embed a map -> copy ONLY the src="..." URL.
-    // Leave empty to show the map placeholder box.
-    mapEmbedUrl: ""
+    directionsUrl: "https://www.google.com/maps/search/?api=1&query=16+Gingera+St+Truganina+VIC+3029",
+    // Map embed (no API key needed). Leave empty to show a placeholder box.
+    mapEmbedUrl: "https://maps.google.com/maps?q=16+Gingera+St,+Truganina+VIC+3029&z=15&output=embed"
   },
   phone: "0474 778 708",                       // from Instagram bio ("Bookings: 0474 778 708")
   phoneHref: "+61474778708",                   // from Instagram, +61 format for tel: links
   email: "hello@example.com",                  // EXAMPLE, still to supply
   instagram: "https://www.instagram.com/ben_street_cuts/",   // from Instagram
   instagramHandle: "@ben_street_cuts",                        // from Instagram
+  // WhatsApp number in international format, digits only (no +, no spaces).
+  // Used for the floating chat button and the "Send booking on WhatsApp" step.
+  whatsappNumber: "61474778708",                              // same number as the Instagram bio
 
   // Shop time zone. Booking times are always shown in Melbourne time (AEST, or AEDT in summer).
   timezone: "Australia/Melbourne",
@@ -54,16 +57,43 @@ window.STREET_CUTS_CONFIG = {
   // Specific dates the shop is shut (public holidays etc), "YYYY-MM-DD".
   closedDates: ["2026-12-25", "2026-12-26", "2027-01-01", "2027-01-26"],  // EXAMPLE: Christmas, Boxing Day, New Year, Australia Day
 
+  // Two ways to book. The first booking step asks "Where?".
+  //   shop: the client comes to Ben's place (address above) and pays standard prices.
+  //   van:  Ben's mobile barber van comes to the client and charges PREMIUM prices.
+  modes: {
+    van: {
+      enabled: true,
+      title: "Come to me (mobile van)",
+      sub: "Ben's mobile barber van comes to your door. Van prices apply.",
+      premium: 25           // EXAMPLE: added to each standard price unless a service sets vanPrice
+    },
+    shop: {
+      enabled: true,
+      title: "I'll come to you (Truganina)",
+      sub: "Pull up at 16 Gingera St, Truganina. Standard prices."
+    }
+  },
+
   booking: {
     daysAhead: 14,          // how many days of day-tabs to show
     slotInterval: 15,       // minutes between start times
     leadTimeMinutes: 60,    // no bookings starting sooner than this from now
     currency: "$",
 
-    // Formspree form ID (the part after https://formspree.io/f/).
-    // While this is left as "YOUR_FORM_ID" the site runs in DEMO MODE:
-    // bookings are only saved in the visitor's own browser and nothing
-    // is sent to the shop.
+    // Bookings are sent to Ben on WhatsApp (whatsappNumber above). An email copy is
+    // also sent in the background as a backup, using this endpoint. Options:
+    //   "formsubmit": FormSubmit.co (no account; uses formsubmitTarget below)
+    //   "formspree":  Formspree.io (uses formspreeId below)
+    //   "demo":       nothing is sent, bookings are saved in the visitor's browser only
+    // If the chosen endpoint isn't configured, the site falls back to DEMO MODE.
+    bookingEndpoint: "formsubmit",
+    // FormSubmit target: an email address, or (better) the hashed alias FormSubmit
+    // emails you after activation, e.g. "a1b2c3d4e5f6..." (keeps the email address
+    // out of the page source).
+    formsubmitTarget: "subscriptionkarthik@gmail.com",   // TEST, replace with the FormSubmit hashed alias after activation
+
+    // Formspree form ID (the part after https://formspree.io/f/), used when
+    // bookingEndpoint is "formspree".
     formspreeId: "YOUR_FORM_ID",
 
     // Optional: a Cal.com booking link, e.g. "https://cal.com/street-cuts".
@@ -71,7 +101,8 @@ window.STREET_CUTS_CONFIG = {
     calUrl: ""   // e.g. "https://cal.com/street-cuts"
   },
 
-  // EXAMPLE services and prices in AUD. Instagram mentions fades, classic cuts and
+  // EXAMPLE services and prices in AUD. `price` = at the shop (standard).
+  // Van price = price + modes.van.premium, or set `vanPrice` on a service to override. Instagram mentions fades, classic cuts and
   // beard trims plus a "Pricelist" highlight: copy the real prices in here. `id` is used in links like
   // book.html?service=skin-fade so keep ids short, lowercase, no spaces.
   services: [
@@ -84,54 +115,38 @@ window.STREET_CUTS_CONFIG = {
     { id: "kids",          name: "Kids' Cut (U12)",   duration: 30, price: 30, blurb: "Patient hands for little legends." }
   ],
 
-  // Barbers. "Ben" is the name on the Instagram profile; his specialties come from the bio.
-  // The other two barbers are EXAMPLES: delete them if Ben works solo.
-  // Working days are EXAMPLES for everyone.
-  // Photos are PLACEHOLDER stock photos of barbering tools/work — they do
-  // NOT show the barber named. Swap in real portraits (600x780 works well).
+  // Street Cuts is run by Ben alone. His specialties come from the Instagram bio.
+  // Working days are EXAMPLES. The photo is a PLACEHOLDER stock photo (not Ben).
   barbers: [
     {
       id: "ben", name: "Ben", specialty: "Fades, classic cuts & beard trims",   // from Instagram bio
-      tags: ["Fades", "Classic cuts", "Beard trims"],
-      workingDays: ["tue", "wed", "thu", "fri", "sat"],
+      tags: ["Fades", "Classic cuts", "Beard trims"],                            // from Instagram bio
+      workingDays: ["tue", "wed", "thu", "fri", "sat", "sun"],                   // EXAMPLE
       photo: "assets/img/barber-1.webp",
       photoAlt: "Placeholder photo: a barber's tool belt holding scissors and combs"
-    },
-    {
-      id: "rico", name: "Rico", specialty: "Classic cuts & razor work",   // EXAMPLE barber
-      tags: ["Scissor cuts", "Razor detail", "Hot towel"],
-      workingDays: ["wed", "thu", "fri", "sat", "sun"],
-      photo: "assets/img/barber-2.webp",
-      photoAlt: "Placeholder photo: a barber's hand holding a razor during a haircut"
-    },
-    {
-      id: "sam", name: "Sam", specialty: "Beards & textured hair",   // EXAMPLE barber
-      tags: ["Beard sculpting", "Curls", "Kids"],
-      workingDays: ["tue", "thu", "fri", "sat", "sun"],
-      photo: "assets/img/barber-3.webp",
-      photoAlt: "Placeholder photo: close-up of scissors and comb cutting hair"
     }
   ],
 
   // "The Work" grid. Three tile types, mixed in any order:
-  //   { type: "photo", img, alt, cut (service id), barber (barber id) }
+  //   { type: "photo", img, alt, cut (service id), barber: "ben" }   (images 360x540)
   //   { type: "product", name, price, icon: "jar" | "bottle" | "tin" }   (EXAMPLE products)
   //   { type: "review" }  -> placeholder tile; replace with
   //   { type: "review", quote: "...", author: "First name", stars: 5 }  ONLY with a real, permitted review
   work: [
-    { type: "photo", img: "assets/img/work-razor-fade.webp", alt: "Barber using a razor to detail a fade above the ear", cut: "skin-fade", barber: "ben", tall: true },
+    // Photos: Ben's own work, taken in the Street Cuts van (from Instagram @ben_street_cuts).
+    { type: "photo", img: "assets/img/ig-taper-fade.webp", alt: "Side view of a fresh taper fade with a textured top, inside the Street Cuts van", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Matte Clay", price: 26, icon: "jar" },
-    { type: "photo", img: "assets/img/work-clipper.webp", alt: "Close-up of clippers tidying the side of a client's hair", cut: "buzz", barber: "rico" },
+    { type: "photo", img: "assets/img/ig-skin-fade-side.webp", alt: "Skin fade blended up the side, with the Street Cuts badge on the van wall behind", cut: "skin-fade", barber: "ben" },
     { type: "review" },
-    { type: "photo", img: "assets/img/work-taper.webp", alt: "Barber taking clippers up the back of a client's head", cut: "classic-cut", barber: "ben", tall: true },
-    { type: "photo", img: "assets/img/work-beard.webp", alt: "Barber running a trimmer along a client's beard line", cut: "beard", barber: "sam", tall: true },
+    { type: "photo", img: "assets/img/ig-curly-skin-fade.webp", alt: "Back of a client's head showing a fade under curly hair and a tidy beard line", cut: "cut-beard", barber: "ben" },
+    { type: "photo", img: "assets/img/ig-textured-crop.webp", alt: "Textured crop finished in the van, seen from behind in the red barber chair", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Beard Oil", price: 24, icon: "bottle" },
-    { type: "photo", img: "assets/img/work-neckline.webp", alt: "Barber tidying the neckline with clippers", cut: "cut-beard", barber: "sam" },
+    { type: "photo", img: "assets/img/ig-skin-fade-back.webp", alt: "Clean skin fade from behind, with the van's mirrors and Street Cuts badge in view", cut: "skin-fade", barber: "ben" },
     { type: "review" },
-    { type: "photo", img: "assets/img/work-shave.webp", alt: "Barber shaving a client's beard with a straight razor", cut: "hot-towel", barber: "rico", tall: true },
+    { type: "photo", img: "assets/img/ig-van-fade.webp", alt: "Short textured cut with a mid fade, in front of the illuminated Street Cuts badge", cut: "skin-fade", barber: "ben" },
     { type: "product", name: "Sea Salt Spray", price: 22, icon: "bottle" },
-    { type: "photo", img: "assets/img/work-mirror.webp", alt: "Freshly faded haircut seen from behind through a ring light", cut: "skin-fade", barber: "ben" },
-    { type: "review" },
-    { type: "photo", img: "assets/img/work-tools.webp", alt: "Clippers, trimmers and a brush laid out on a barber's station", cut: "cut-beard", barber: "rico" }
-  ]
+    { type: "photo", img: "assets/img/ig-fringe-crop.webp", alt: "Dark fringe crop with a soft taper at the neck, finished in the van", cut: "classic-cut", barber: "ben" },
+    { type: "review" }
+  ],
+
 };

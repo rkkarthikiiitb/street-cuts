@@ -2,32 +2,41 @@
 
 ## Photos
 
-All photos are from [Pexels](https://www.pexels.com/) and are used under the
-[Pexels License](https://www.pexels.com/license/): free for commercial use, no
-attribution required, and modification allowed. We credit the photographers anyway.
-Each page was checked on 27 Nov 2026 and showed "Free".
+### Ben's work: @ben_street_cuts
 
-The files were cropped, slightly darkened and converted to WebP.
+The gallery photos in **The Work** and the van photo in **Visit** are Ben's own posts from the
+Street Cuts Instagram account, [@ben_street_cuts](https://www.instagram.com/ben_street_cuts/), used on
+Street Cuts' own website. Photos © Ben / Street Cuts. They were taken from the public post covers
+(the largest size Instagram serves without a login is 360×640), cropped to 360×540 and converted to WebP.
+
+| File | Shows |
+|---|---|
+| `assets/img/ig-taper-fade.webp` | Taper fade with a textured top, side view, in the van |
+| `assets/img/ig-skin-fade-side.webp` | Skin fade, side view, Street Cuts badge behind |
+| `assets/img/ig-curly-skin-fade.webp` | Fade under curly hair with a beard line, from behind |
+| `assets/img/ig-textured-crop.webp` | Textured crop, from behind, red barber chair |
+| `assets/img/ig-skin-fade-back.webp` | Skin fade, from behind |
+| `assets/img/ig-van-fade.webp` | Short textured cut with a mid fade |
+| `assets/img/ig-fringe-crop.webp` | Fringe crop with a soft taper |
+| `assets/img/ig-van-chair.webp` | Inside the van: chair, mirrors, products and the badge |
+
+Posts were left out where the cover was a close-up of a customer's face, blurred, or a kids' cut.
+Back and side views were preferred so customers aren't easy to identify.
+
+### Stock (Pexels)
+
+These are from [Pexels](https://www.pexels.com/) under the [Pexels License](https://www.pexels.com/license/):
+free for commercial use, no attribution required, and modification allowed. We credit the photographers anyway.
+Each page was checked on 27 Nov 2026 and showed "Free". The files were cropped, slightly darkened and converted to WebP.
 
 | File | Photo | Photographer |
 |---|---|---|
 | `assets/img/hero-1600.webp`, `hero-800.webp`, `og-image.jpg` | [Person Holding Hair Trimmer](https://www.pexels.com/photo/person-holding-hair-trimmer-668196/) | Stefan Lorentz |
-| `assets/img/barber-1.webp` (placeholder) | [A Barber Holster Containing Scissors and Combs](https://www.pexels.com/photo/a-barber-holster-containing-scissors-and-combs-10517480/) | Alex Urezkov |
-| `assets/img/barber-2.webp` (placeholder) | [A Person Holding Maroon and Black Razor](https://www.pexels.com/photo/a-person-holding-maroon-and-black-razor-12304511/) | Ryan Klaus |
-| `assets/img/barber-3.webp` (placeholder) | [Person Having Haircut in Close Up Photography](https://www.pexels.com/photo/person-having-haircut-in-close-up-photography-6487890/) | Matheus Wladeka |
-| `assets/img/work-razor-fade.webp` | [A Barber Using a Razor Blade](https://www.pexels.com/photo/a-barber-using-a-razor-blade-12464841/) | izzet çakallı |
-| `assets/img/work-taper.webp` | [Professional Barber Trimming Hair at Salon](https://www.pexels.com/photo/professional-barber-trimming-hair-at-salon-29189825/) | David Mosquera |
-| `assets/img/work-clipper.webp` | [Man Getting a Haircut](https://www.pexels.com/photo/man-getting-a-haircut-7447133/) | Gustavo Fring |
-| `assets/img/work-neckline.webp` | [Person Getting a Haircut](https://www.pexels.com/photo/person-getting-a-haircut-13138525/) | Marvin Sacdalan |
-| `assets/img/work-beard.webp` | [Barber Shaving a Man's Beard with Hair Clipper](https://www.pexels.com/photo/barber-shaving-a-man-s-beard-with-hair-clipper-8867401/) | Los Muertos Crew |
-| `assets/img/work-shave.webp` | [Man Shaving Man's Beard Using Straight Razor](https://www.pexels.com/photo/man-shaving-man-s-beard-using-straight-razor-2076931/) | Th2city Santana |
-| `assets/img/work-mirror.webp` | [Back View of a Tattooed Barber Giving Man a Haircut](https://www.pexels.com/photo/back-view-of-a-tattooed-barber-giving-man-a-haircut-14781974/) | Marek Hrnčiarik |
-| `assets/img/work-tools.webp` | [Close-up of Barber Tools](https://www.pexels.com/photo/close-up-of-barber-tools-7697208/) | RDNE Stock project |
-| `assets/img/visit-chair.webp` | [A Black Leather Barber Chair](https://www.pexels.com/photo/a-black-leather-barber-chair-7697709/) | RDNE Stock project |
+| `assets/img/barber-1.webp` (Meet Ben placeholder) | [A Barber Holster Containing Scissors and Combs](https://www.pexels.com/photo/a-barber-holster-containing-scissors-and-combs-10517480/) | Alex Urezkov |
 
-These are stock photos of barbering in general. They do **not** show Street Cuts, its
-barbers, its customers or its work. Replace them with your own shop photos when you can,
-especially the barber cards, which are labelled "Placeholder photo" on the site.
+The hero stays a stock photo because Ben's Instagram posts are all portrait reel covers, with no wide shot
+that fills a desktop hero. The Meet Ben image is labelled "Placeholder photo" on the site: no post clearly shows Ben himself.
+Replace both with your own photos when you can.
 
 Product tiles use simple drawn icons, not product photos.
 

@@ -25,7 +25,7 @@
   /* ---------- shared bits ---------- */
   var banner = $("[data-demo-banner]");
   if (banner && C.demoBanner) {
-    banner.innerHTML = "Preview site: prices, hours, address and some barbers are <strong>example content</strong>. Online bookings aren't sent anywhere yet, so call " + esc(C.phone) + " to book for real.";
+    banner.innerHTML = "Preview site: prices and opening hours are <strong>example content</strong> for now. Questions? Message or call Ben on " + esc(C.phone) + ".";
     banner.hidden = false;
   }
   $$("[data-cfg]").forEach(function (el) { var v = C[el.getAttribute("data-cfg")]; if (v) el.textContent = v; });
@@ -37,10 +37,12 @@
     area.textContent = "Serving " + C.serviceArea.slice(0, -1).join(", ") + (C.serviceArea.length > 1 ? " and " + C.serviceArea[C.serviceArea.length - 1] : "") + " and surrounds.";
     if (C.mobileService) {
       var mn = document.createElement("p"); mn.className = "mobile-note";
-      mn.innerHTML = "<strong>Mobile barber.</strong> We can come to you around Mt Atkinson and nearby. Add your address when you book.";
+      mn.innerHTML = "<strong>Mobile van.</strong> Can't make it in? Ben's barber van comes to you around Mt Atkinson and nearby, at van prices. <a href=\"book.html?mode=van\">Book the van</a>.";
       area.insertAdjacentElement("afterend", mn);
     }
   }
+  if (C.whatsappNumber) $$("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent("Hi Ben, I found Street Cuts online and have a question:"); });
+  else $$("[data-wa]").forEach(function (a) { a.hidden = true; });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   /* header shadow + mobile menu */
@@ -58,24 +60,41 @@
 
   /* ---------- home: services ---------- */
   var sv = $("[data-services]");
-  if (sv) {
+  var M = C.modes || {};
+  var vanPrice = function (s) { return s.vanPrice != null ? s.vanPrice : s.price + ((M.van && M.van.premium) || 0); };
+  window.SC_UTIL.vanPrice = vanPrice;
+  function renderServices(mode) {
+    if (!sv) return;
     sv.innerHTML = C.services.map(function (s) {
-      return '<li class="reveal"><a class="ticket" href="book.html?service=' + encodeURIComponent(s.id) + '" aria-label="Book ' + esc(s.name) + ", " + s.duration + " minutes, " + money(s.price) + '">' +
+      var price = mode === "van" ? vanPrice(s) : s.price;
+      return '<li class="reveal is-visible"><a class="ticket" href="book.html?mode=' + mode + "&amp;service=" + encodeURIComponent(s.id) + '" aria-label="Book ' + esc(s.name) + (mode === "van" ? " by mobile van" : " at the shop") + ", " + s.duration + " minutes, " + money(price) + '">' +
         '<span><span class="ticket-name">' + esc(s.name) + '</span><span class="ticket-meta">' + s.duration + " min" + (s.blurb ? " &middot; " + esc(s.blurb) : "") + "</span></span>" +
-        '<span class="ticket-price">' + money(s.price) + "</span></a></li>";
+        '<span class="ticket-price">' + money(price) + "</span></a></li>";
     }).join("");
+    var note = $("[data-mode-note]");
+    if (note) note.textContent = mode === "van"
+      ? "Mobile van prices: Ben's van comes to your door around Mt Atkinson and surrounds."
+      : "Standard prices at the shop: " + C.address.line1 + ", " + C.address.line2 + ".";
+  }
+  if (sv) {
+    var vanOn = M.van && M.van.enabled !== false, shopOn = !M.shop || M.shop.enabled !== false;
+    var tg = $("[data-mode-toggle]");
+    if (tg && !(vanOn && shopOn)) tg.hidden = true;
+    renderServices(shopOn ? "shop" : "van");
+    if (tg) tg.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-price-mode]"); if (!b) return;
+      $$("[data-price-mode]", tg).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      renderServices(b.getAttribute("data-price-mode"));
+    });
   }
 
-  /* ---------- home: barbers ---------- */
-  var bv = $("[data-barbers]");
-  if (bv) {
-    bv.innerHTML = C.barbers.map(function (b) {
-      return '<li class="barber reveal">' +
-        '<div class="barber-photo"><img src="' + esc(b.photo) + '" width="600" height="780" loading="lazy" alt="' + esc(b.photoAlt || "") + '"><span class="ph-label">Placeholder photo</span></div>' +
-        '<div class="barber-body"><h3>' + esc(b.name) + '</h3><p class="barber-spec">' + esc(b.specialty) + "</p>" +
-        '<div class="barber-more"><ul class="pills" aria-label="' + esc(b.name) + ' specialties">' + (b.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
-        '<a class="btn btn-bronze" href="book.html?barber=' + encodeURIComponent(b.id) + '">Book with ' + esc(b.name) + ' <span aria-hidden="true">&rarr;</span></a></div></div></li>';
-    }).join("");
+  /* ---------- home: meet Ben ---------- */
+  var ben = C.barbers && C.barbers[0];
+  var mb = $("[data-ben]");
+  if (mb && ben) {
+    var img = $("[data-ben-photo]", mb); if (img) { img.src = ben.photo; img.alt = ben.photoAlt || ""; }
+    var pills = $("[data-ben-tags]", mb);
+    if (pills) pills.innerHTML = (ben.tags || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
   }
 
   /* ---------- home: the work ---------- */
@@ -90,14 +109,14 @@
     var brb = function (id) { return C.barbers.filter(function (b) { return b.id === id; })[0]; };
     wv.innerHTML = C.work.map(function (t) {
       if (t.type === "photo") {
-        var s = svc(t.cut) || C.services[0], b = brb(t.barber);
-        return '<figure class="tile tile-photo reveal"><img src="' + esc(t.img) + '" loading="lazy" width="800" height="' + (t.tall ? 1000 : 600) + '" alt="' + esc(t.alt) + '">' +
+        var s = svc(t.cut) || C.services[0], b = brb(t.barber) || ben;
+        return '<figure class="tile tile-photo reveal"><img src="' + esc(t.img) + '" loading="lazy" width="' + (t.w || 360) + '" height="' + (t.h || 540) + '" alt="' + esc(t.alt) + '">' +
           '<figcaption class="cut-card"><p class="eyebrow">The cut</p><div class="cut-card-row"><h3>' + esc(s.name) + '</h3><span class="price">' + money(s.price) + "</span></div>" +
           '<p class="meta">' + s.duration + " min" + (b ? " &middot; with " + esc(b.name) : "") + "</p>" +
           '<a class="link-arrow" href="book.html?service=' + encodeURIComponent(s.id) + '">Book this cut <span aria-hidden="true">&rarr;</span></a></figcaption></figure>';
       }
       if (t.type === "product") {
-        return '<div class="tile tile-product reveal">' + (ICONS[t.icon] || ICONS.jar) + "<h3>" + esc(t.name) + "</h3><p>" + money(t.price) + " &middot; in store</p></div>";
+        return '<div class="tile tile-product reveal">' + (ICONS[t.icon] || ICONS.jar) + "<h3>" + esc(t.name) + "</h3><p>" + money(t.price) + " &middot; ask Ben</p></div>";
       }
       if (t.type === "review") {
         if (t.quote) {
