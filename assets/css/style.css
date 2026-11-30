@@ -48,8 +48,9 @@ p{margin:0 0 1em}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(245,244,240,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 .site-header.is-scrolled{border-bottom-color:var(--line)}
 .header-inner{display:flex;align-items:center;gap:1rem;min-height:68px}
-.logo{font:400 1.75rem/1 var(--display);letter-spacing:.04em;text-decoration:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;margin-right:auto}
-.logo img{height:40px;width:auto}
+.logo{font:400 1.75rem/1 var(--display);letter-spacing:.04em;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin-right:auto}
+.logo img{height:52px;width:52px;flex-shrink:0}
+.logo-name{white-space:nowrap}
 .logo-footer img{height:120px;width:120px}
 .ig{width:20px;height:20px;flex:0 0 auto}
 .ig-link{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-weight:600}

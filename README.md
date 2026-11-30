@@ -23,9 +23,9 @@ assets/js/config.js  ← the ONE file you edit: shop details, modes, services, h
 assets/js/main.js    Renders the content from config, mobile nav, floating WhatsApp button, scroll animations
 assets/js/booking.js Booking flow, WhatsApp message, FormSubmit/Formspree backup email, .ics and Google Calendar links
 assets/css/style.css All styles
-assets/img/          Photos (WebP), logo set, OG image
+assets/img/          Photos (WebP), Ben's badge (logo-ben.png / .webp), OG image
 assets/fonts/        Self-hosted Bebas Neue + Inter (OFL)
-favicon.svg, apple-touch-icon.png, robots.txt, sitemap.xml, .nojekyll
+favicon.png, apple-touch-icon.png, robots.txt, sitemap.xml, .nojekyll
 CREDITS.md           Photo, font and logo credits
 ```
 
@@ -136,9 +136,10 @@ Set `bookingEndpoint: "demo"` (or leave the chosen endpoint unconfigured) to sen
 
 ## Logo files
 
-`assets/img/logo.svg` (horizontal, for light backgrounds), `logo-light.svg` (for dark backgrounds),
-`logo-badge.svg` (full round badge), `logo-mark.svg` (icon), `logo-favicon.svg` (simplified for 16–32 px),
-plus PNG exports `logo-mark-512.png`, `logo-badge-512.png`, `logo-1200.png` and `logo-light-1200.png`.
+The site uses Ben's badge: `assets/img/logo-ben.png` (512px, transparent circle) and
+`logo-ben.webp`, plus `favicon.png` and `apple-touch-icon.png`. The earlier vector
+set (`logo.svg`, `logo-light.svg`, `logo-badge.svg`, `logo-mark.svg`, `logo-favicon.svg`
+and the PNG exports) is still in the repo but unused.
 
 ## Accessibility and performance
 

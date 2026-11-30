@@ -42,12 +42,16 @@ Product tiles use simple drawn icons, not product photos.
 
 ## Logo
 
-`assets/img/logo*.svg` / `logo*.png` and `favicon.svg` are original vector artwork
-drawn for this site. The lettering is Bebas Neue converted to paths, so no font is
-needed to display them. The style follows the shop's existing Instagram profile badge
-(@ben_street_cuts): a round dark badge with a gold rim, the name arched over the top,
-red/white/blue wings, scissors crossed with a comb, and stars. The artwork is a new
-drawing, not a trace. `og-image.jpg` combines the badge with the hero photo.
+The live site uses Ben's own circular badge, supplied by Ben, cropped with a
+transparent background as `assets/img/logo-ben.png` (and `.webp`). Site wording
+stays "Street Cuts"; the badge itself reads "STREET CUTZ". `favicon.png`,
+`apple-touch-icon.png` and `og-image.jpg` use the same badge. `og-image.jpg`
+combines it with the hero photo.
+
+The earlier vector set (`logo.svg`, `logo-light.svg`, `logo-badge.svg`,
+`logo-mark.svg`, `logo-favicon.svg` and the PNG exports) remains in the repo
+but is unused. That artwork was drawn for this site in the style of the
+Instagram badge, and is not a trace.
 
 ## Fonts
 
