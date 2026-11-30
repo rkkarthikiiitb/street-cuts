@@ -5,14 +5,14 @@
 ### Ben's work: @ben_street_cuts
 
 The gallery photos in **The Work** and the van photo in **Visit** are Ben's own posts from the
-Street Cuts Instagram account, [@ben_street_cuts](https://www.instagram.com/ben_street_cuts/), used on
-Street Cuts' own website. Photos © Ben / Street Cuts. They were taken from the public post covers
+Street Cutz Instagram account, [@ben_street_cuts](https://www.instagram.com/ben_street_cuts/), used on
+Street Cutz' own website. Photos © Ben / Street Cutz. They were taken from the public post covers
 (the largest size Instagram serves without a login is 360×640), cropped to 360×540 and converted to WebP.
 
 | File | Shows |
 |---|---|
 | `assets/img/ig-taper-fade.webp` | Taper fade with a textured top, side view, in the van |
-| `assets/img/ig-skin-fade-side.webp` | Skin fade, side view, Street Cuts badge behind |
+| `assets/img/ig-skin-fade-side.webp` | Skin fade, side view, Street Cutz badge behind |
 | `assets/img/ig-curly-skin-fade.webp` | Fade under curly hair with a beard line, from behind |
 | `assets/img/ig-textured-crop.webp` | Textured crop, from behind, red barber chair |
 | `assets/img/ig-skin-fade-back.webp` | Skin fade, from behind |
@@ -44,7 +44,7 @@ Product tiles use simple drawn icons, not product photos.
 
 The live site uses Ben's own circular badge, supplied by Ben, cropped with a
 transparent background as `assets/img/logo-ben.png` (and `.webp`). Site wording
-stays "Street Cuts"; the badge itself reads "STREET CUTZ". `favicon.png`,
+is "Street Cutz", matching the badge. `favicon.png`,
 `apple-touch-icon.png` and `og-image.jpg` use the same badge. `og-image.jpg`
 combines it with the hero photo.
 

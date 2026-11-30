@@ -1,4 +1,4 @@
-/* Street Cuts — booking flow. No backend: FormSubmit or Formspree email (or demo mode) / optional Cal.com embed. */
+/* Street Cutz — booking flow. No backend: FormSubmit or Formspree email (or demo mode) / optional Cal.com embed. */
 (function () {
   "use strict";
   var C = window.STREET_CUTS_CONFIG;
@@ -69,7 +69,7 @@
   function hoursFor(iso) { if ((C.closedDates || []).indexOf(iso) > -1) return null; return C.hours[dow(iso)] || null; }
   function works(b, iso) { return (b.workingDays || []).indexOf(dow(iso)) > -1; }
   function barberFree(id, iso, s, e, all) { return !all.some(function (x) { return x.barberId === id && x.date === iso && s < x.end && e > x.start; }); }
-  // Street Cuts is a one-barber shop: every booking is with Ben (the first barber in config).
+  // Street Cutz is a one-barber shop: every booking is with Ben (the first barber in config).
   var BEN = C.barbers[0];
   function candidates(iso) {
     var pool = [BEN];
@@ -465,7 +465,7 @@
     var title = b.serviceName + " with Ben, " + C.shopName;
     var where = b.mode === "van" && b.address ? b.address : (C.address.line1 + ", " + C.address.line2);
     var desc = (b.mode === "van" ? "Mobile van visit. " : "At the van, 16 Gingera St. ") + b.serviceName + " (" + b.duration + " min, " + money(b.price) + ") with Ben. Need to change it? Call or text " + C.phone + ".";
-    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Street Cuts//Booking//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Street Cutz//Booking//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
       "UID:" + Date.now() + "-" + Math.random().toString(36).slice(2) + "@street-cuts", "DTSTAMP:" + icsStamp(new Date()),
       "DTSTART:" + icsStamp(start), "DTEND:" + icsStamp(end), "SUMMARY:" + icsEsc(title), "LOCATION:" + icsEsc(where), "DESCRIPTION:" + icsEsc(desc),
       "BEGIN:VALARM", "TRIGGER:-PT1H", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(title), "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");

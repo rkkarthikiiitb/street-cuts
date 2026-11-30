@@ -1,4 +1,4 @@
-/* Street Cuts — site behaviour: renders content from config.js, nav, scroll reveal. */
+/* Street Cutz — site behaviour: renders content from config.js, nav, scroll reveal. */
 (function () {
   "use strict";
   var C = window.STREET_CUTS_CONFIG;
@@ -41,7 +41,7 @@
       area.insertAdjacentElement("afterend", mn);
     }
   }
-  if (C.whatsappNumber) $$("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent("Hi Ben, I found Street Cuts online and have a question:"); });
+  if (C.whatsappNumber) $$("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + C.whatsappNumber + "?text=" + encodeURIComponent("Hi Ben, I found Street Cutz online and have a question:"); });
   else $$("[data-wa]").forEach(function (a) { a.hidden = true; });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

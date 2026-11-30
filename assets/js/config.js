@@ -1,5 +1,5 @@
 /* =====================================================================
-   STREET CUTS — SITE CONFIG
+   STREET CUTZ — SITE CONFIG
    ---------------------------------------------------------------------
    This is the ONE file to edit for shop details, services, barbers,
    opening hours and booking settings. No build step: save, commit, push.
@@ -9,11 +9,11 @@
    !!  `demoBanner: false`.                                            !!
    ===================================================================== */
 window.STREET_CUTS_CONFIG = {
-  shopName: "Street Cuts",
+  shopName: "Street Cutz",
   // from Instagram (@ben_street_cuts, public bio, checked 27 Nov 2026): the owner's
   // display name is "Ben" and the bio describes the business as a
   // "MOBILE BARBER – Mt Atkinson & surrounds" offering "Fades | Classic Cuts | Beard Trims".
-  // NOTE: the Instagram bio spells the brand "STREET CUTZ"; this site uses "Street Cuts".
+  // Brand spelling is "Street Cutz", matching Ben's badge and the Instagram bio.
   ownerName: "Ben",                            // from Instagram (display name)
   mobileService: true,                         // from Instagram bio ("Mobile Barber"); the mobile van option below
   serviceArea: ["Mt Atkinson", "Truganina", "Tarneit", "Deanside", "Caroline Springs", "Ravenhall"],
@@ -115,7 +115,7 @@ window.STREET_CUTS_CONFIG = {
     { id: "kids",          name: "Kids' Cut (U12)",   duration: 30, price: 30, blurb: "Patient hands for little legends." }
   ],
 
-  // Street Cuts is run by Ben alone. His specialties come from the Instagram bio.
+  // Street Cutz is run by Ben alone. His specialties come from the Instagram bio.
   // Working days are EXAMPLES. The photo is a PLACEHOLDER stock photo (not Ben).
   barbers: [
     {
@@ -133,17 +133,17 @@ window.STREET_CUTS_CONFIG = {
   //   { type: "review" }  -> placeholder tile; replace with
   //   { type: "review", quote: "...", author: "First name", stars: 5 }  ONLY with a real, permitted review
   work: [
-    // Photos: Ben's own work, taken in the Street Cuts van (from Instagram @ben_street_cuts).
-    { type: "photo", img: "assets/img/ig-taper-fade.webp", alt: "Side view of a fresh taper fade with a textured top, inside the Street Cuts van", cut: "classic-cut", barber: "ben" },
+    // Photos: Ben's own work, taken in the Street Cutz van (from Instagram @ben_street_cuts).
+    { type: "photo", img: "assets/img/ig-taper-fade.webp", alt: "Side view of a fresh taper fade with a textured top, inside the Street Cutz van", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Matte Clay", price: 26, icon: "jar" },
-    { type: "photo", img: "assets/img/ig-skin-fade-side.webp", alt: "Skin fade blended up the side, with the Street Cuts badge on the van wall behind", cut: "skin-fade", barber: "ben" },
+    { type: "photo", img: "assets/img/ig-skin-fade-side.webp", alt: "Skin fade blended up the side, with the Street Cutz badge on the van wall behind", cut: "skin-fade", barber: "ben" },
     { type: "review" },
     { type: "photo", img: "assets/img/ig-curly-skin-fade.webp", alt: "Back of a client's head showing a fade under curly hair and a tidy beard line", cut: "cut-beard", barber: "ben" },
     { type: "photo", img: "assets/img/ig-textured-crop.webp", alt: "Textured crop finished in the van, seen from behind in the red barber chair", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Beard Oil", price: 24, icon: "bottle" },
-    { type: "photo", img: "assets/img/ig-skin-fade-back.webp", alt: "Clean skin fade from behind, with the van's mirrors and Street Cuts badge in view", cut: "skin-fade", barber: "ben" },
+    { type: "photo", img: "assets/img/ig-skin-fade-back.webp", alt: "Clean skin fade from behind, with the van's mirrors and Street Cutz badge in view", cut: "skin-fade", barber: "ben" },
     { type: "review" },
-    { type: "photo", img: "assets/img/ig-van-fade.webp", alt: "Short textured cut with a mid fade, in front of the illuminated Street Cuts badge", cut: "skin-fade", barber: "ben" },
+    { type: "photo", img: "assets/img/ig-van-fade.webp", alt: "Short textured cut with a mid fade, in front of the illuminated Street Cutz badge", cut: "skin-fade", barber: "ben" },
     { type: "product", name: "Sea Salt Spray", price: 22, icon: "bottle" },
     { type: "photo", img: "assets/img/ig-fringe-crop.webp", alt: "Dark fringe crop with a soft taper at the neck, finished in the van", cut: "classic-cut", barber: "ben" },
     { type: "review" }

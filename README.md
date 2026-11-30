@@ -1,6 +1,6 @@
-# Street Cuts: barber in Mt Atkinson
+# Street Cutz: barber in Mt Atkinson
 
-A fast, static website for **Street Cuts**, Ben's barber business in Mt Atkinson (16 Gingera St, Truganina VIC 3029),
+A fast, static website for **Street Cutz**, Ben's barber business in Mt Atkinson (16 Gingera St, Truganina VIC 3029),
 serving Melbourne's west **at the shop or from his mobile barber van**. It includes a built-in **4-step online booking**
 flow that sends the booking to Ben on **WhatsApp**.
 
@@ -107,7 +107,7 @@ If `whatsappNumber` is empty, this email becomes the main booking channel, and t
    Put it in `config.js` → `formsubmitTarget: "a1b2c3d4e5…"` and push. This hides the real email address from the page source and from spammers.
 4. Make another test booking and check it arrives.
 
-**What the shop receives:** an email titled *New Street Cuts booking: Skin Fade with Ben, Saturday 5 December 2026 10:00am (VAN)*,
+**What the shop receives:** an email titled *New Street Cutz booking: Skin Fade with Ben, Saturday 5 December 2026 10:00am (VAN)*,
 laid out as a table with mode, service, date, time (Melbourne time), duration, price, name, phone, email, visit address and notes.
 Reply-to is set to the customer, so hitting **Reply** emails them directly. A hidden `_honey` field filters simple spam bots.
 
