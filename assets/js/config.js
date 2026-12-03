@@ -64,13 +64,13 @@ window.STREET_CUTS_CONFIG = {
     van: {
       enabled: true,
       title: "Ben comes to me (mobile van)",
-      sub: "Ben's mobile barber van comes to your door. Van prices apply.",
-      premium: 25           // EXAMPLE: added to each standard price unless a service sets vanPrice
+      sub: "Ben comes to you, within 10 km. Add a flat $10 to each price.",
+      premium: 10           // flat $10 added to each price when Ben travels (within 10 km), per Karthik 4 Dec 2026
     },
     shop: {
       enabled: true,
       title: "I'll come to the van (Truganina)",
-      sub: "Make your way to 16 Gingera St, Truganina. Standard prices."
+      sub: "Make your way to 16 Gingera St, Truganina. Standard prices, no travel fee."
     }
   },
 
@@ -101,19 +101,22 @@ window.STREET_CUTS_CONFIG = {
     calUrl: ""   // e.g. "https://cal.com/street-cuts"
   },
 
-  // EXAMPLE services and prices in AUD. `price` = at the shop (standard).
-  // Van price = price + modes.van.premium, or set `vanPrice` on a service to override. Instagram mentions fades, classic cuts and
-  // beard trims plus a "Pricelist" highlight: copy the real prices in here. `id` is used in links like
+  // Services and prices in AUD, from Ben's price list (4 Dec 2026). `price` = when you come to Ben's van (standard).
+  // When Ben comes to you, modes.van.premium (a flat $10, within 10 km) is added to each price.
+  // Durations are ESTIMATES (not on the price list), confirm with Ben. `id` is used in links like
   // book.html?service=skin-fade so keep ids short, lowercase, no spaces.
   services: [
-    { id: "classic-cut", name: "Classic Cut",         duration: 45, price: 45, blurb: "Scissor or clipper, styled your way." },
-    { id: "skin-fade",     name: "Skin Fade",         duration: 45, price: 48, blurb: "Down to the skin, blended clean." },
-    { id: "buzz",          name: "Buzz Cut",          duration: 20, price: 28, blurb: "One guard all over, sharp edges." },
-    { id: "beard",         name: "Beard Trim",        duration: 25, price: 30, blurb: "Shape, line-up and hot towel." },
-    { id: "cut-beard",     name: "Cut + Beard",       duration: 70, price: 72, blurb: "The full reset, top to chin." },
-    { id: "hot-towel",     name: "Hot Towel Shave",   duration: 40, price: 45, blurb: "Straight razor, warm towels." },
-    { id: "kids",          name: "Kids' Cut (U12)",   duration: 30, price: 30, blurb: "Patient hands for little legends." }
+    { id: "skin-fade",     name: "Skin & Zero Fade",       duration: 45, price: 50, blurb: "Down to the skin, blended clean." },
+    { id: "classic-cut",   name: "Classic Haircut",        duration: 40, price: 40, blurb: "Scissor or clipper, styled your way." },
+    { id: "beard",         name: "Beard Trim (with haircut)", duration: 15, price: 20, blurb: "Shape and line-up, added to a haircut." },
+    { id: "shave-face",    name: "Clean Shave, Face",      duration: 30, price: 30, blurb: "A close, clean shave." },
+    { id: "shave-head",    name: "Clean Head Shave",       duration: 30, price: 30, blurb: "Smooth all over." },
+    { id: "kids-classic",  name: "Kids Classic Haircut (under 10)", duration: 30, price: 35, blurb: "Patient hands for little legends." },
+    { id: "kids-fade",     name: "Kids Fade & Pattern (under 10)",  duration: 40, price: 45, blurb: "A fade with a pattern, for the under 10s." },
+    { id: "hot-towel",     name: "Hot Towel",              duration: 10, price: 10, blurb: "Warm towel finish, a nice add-on." },
+    { id: "nose-ears",     name: "Nose & Ears Wax",        duration: 10, price: 20, blurb: "Quick and tidy." }
   ],
+
 
   // Street Cutz is run by Ben alone. His specialties come from the Instagram bio.
   // Working days are EXAMPLES. The photo is a PLACEHOLDER stock photo (not Ben).
@@ -138,7 +141,7 @@ window.STREET_CUTS_CONFIG = {
     { type: "product", name: "Matte Clay", price: 26, icon: "jar" },
     { type: "photo", img: "assets/img/ig-skin-fade-side.webp", alt: "Skin fade blended up the side, with the Street Cutz badge on the van wall behind", cut: "skin-fade", barber: "ben" },
     { type: "review" },
-    { type: "photo", img: "assets/img/ig-curly-skin-fade.webp", alt: "Back of a client's head showing a fade under curly hair and a tidy beard line", cut: "cut-beard", barber: "ben" },
+    { type: "photo", img: "assets/img/ig-curly-skin-fade.webp", alt: "Back of a client's head showing a fade under curly hair and a tidy beard line", cut: "classic-cut", barber: "ben" },
     { type: "photo", img: "assets/img/ig-textured-crop.webp", alt: "Textured crop finished in the van, seen from behind in the red barber chair", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Beard Oil", price: 24, icon: "bottle" },
     { type: "photo", img: "assets/img/ig-skin-fade-back.webp", alt: "Clean skin fade from behind, with the van's mirrors and Street Cutz badge in view", cut: "skin-fade", barber: "ben" },

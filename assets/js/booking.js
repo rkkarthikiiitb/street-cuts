@@ -234,7 +234,7 @@
       '<div class="alert alert-error" data-form-error hidden></div>' +
       '<form novalidate data-form><div class="form-grid">' +
       (van ? "" : '<p class="step-lede">Make your way to <strong>' + esc(C.address.line1) + ", " + esc(C.address.line2) + "</strong>. No address needed.</p>") +
-      (van ? field("address", "Address for the van", "text", 'autocomplete="street-address" maxlength="200" required placeholder="Street, suburb"', "full", "We'll park out front. Add parking tips in the notes.") : "") +
+      (van ? field("address", "Address for the van", "text", 'autocomplete="street-address" maxlength="200" required placeholder="Street, suburb"', "full", "Ben travels up to 10 km (flat $10 added). We'll park out front. Add parking tips in the notes.") : "") +
       field("name", "Your name", "text", 'autocomplete="name" required', "") +
       field("phone", "Mobile number", "tel", 'autocomplete="tel" inputmode="tel" required', "") +
       field("email", "Email", "email", 'autocomplete="email" required', "full") +

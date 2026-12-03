@@ -25,7 +25,7 @@
   /* ---------- shared bits ---------- */
   var banner = $("[data-demo-banner]");
   if (banner && C.demoBanner) {
-    banner.innerHTML = "Preview site: prices and opening hours are <strong>example content</strong> for now. Questions? Message or call Ben on " + esc(C.phone) + ".";
+    banner.innerHTML = "Preview site: opening hours are <strong>example content</strong> for now. Questions? Message or call Ben on " + esc(C.phone) + ".";
     banner.hidden = false;
   }
   $$("[data-cfg]").forEach(function (el) { var v = C[el.getAttribute("data-cfg")]; if (v) el.textContent = v; });
@@ -37,7 +37,7 @@
     area.textContent = "Serving " + C.serviceArea.slice(0, -1).join(", ") + (C.serviceArea.length > 1 ? " and " + C.serviceArea[C.serviceArea.length - 1] : "") + " and surrounds.";
     if (C.mobileService) {
       var mn = document.createElement("p"); mn.className = "mobile-note";
-      mn.innerHTML = "<strong>Mobile van.</strong> Can't make it in? Ben's barber van comes to you around Mt Atkinson and nearby, at van prices. <a href=\"book.html?mode=van\">Book the van</a>.";
+      mn.innerHTML = "<strong>Mobile van.</strong> Can't make it in? Ben's barber van comes to you within 10 km for a flat $10 on top of the price. <a href=\"book.html?mode=van\">Book the van</a>.";
       area.insertAdjacentElement("afterend", mn);
     }
   }
@@ -73,7 +73,7 @@
     }).join("");
     var note = $("[data-mode-note]");
     if (note) note.textContent = mode === "van"
-      ? "Mobile van prices: Ben's van comes to your door around Mt Atkinson and surrounds."
+      ? "Mobile van prices: standard price plus a flat $10 when Ben comes to you, within 10 km."
       : "Standard prices at the shop: " + C.address.line1 + ", " + C.address.line2 + ".";
   }
   if (sv) {
