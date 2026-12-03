@@ -6,7 +6,7 @@ flow that sends the booking to Ben on **WhatsApp**.
 
 It's plain HTML, CSS and JavaScript with **no build step, no framework and no backend**, so it runs on GitHub Pages as-is.
 
-Live URL: **https://rkkarthikiiitb.github.io/street-cuts/** (repo: https://github.com/rkkarthikiiitb/street-cuts)
+Live URL: **https://streetcutz.au/** (repo: https://github.com/rkkarthikiiitb/street-cuts)
 
 > **Before going live:** anything marked `EXAMPLE` in `assets/js/config.js` is placeholder content
 > (prices, the van premium, hours, email, products). Ben's portrait in **Meet Ben** is a placeholder too.
@@ -36,12 +36,12 @@ The repo is `rkkarthikiiitb/street-cuts`. To publish:
 1. Push `main` to `origin` (`git push origin main`).
 2. On GitHub, open **Settings → Pages**. Under **Build and deployment**, set **Source: Deploy from a branch**,
    **Branch: `main`** and folder **`/ (root)`**, then **Save**.
-3. After a minute or two the site is live at `https://rkkarthikiiitb.github.io/street-cuts/`. That URL is already set
+3. After a minute or two the site is live at `https://streetcutz.au/`. That URL is already set
    in the canonical, Open Graph and JSON-LD tags, `sitemap.xml` and `robots.txt`.
    If the repo is ever renamed, update those and the `<base href="/street-cuts/">` in `404.html`.
 4. **Custom domain (optional):** in Settings → Pages → Custom domain, enter e.g. `streetcuts.com.au`.
    At your registrar, add a `CNAME` record pointing to `rkkarthikiiitb.github.io`. Then replace
-   `https://rkkarthikiiitb.github.io/street-cuts/` with the new domain across the repo and change the `<base href>` in `404.html` to `/`.
+   `https://streetcutz.au/` with the new domain across the repo and change the `<base href>` in `404.html` to `/`.
 5. Submit `sitemap.xml` in Google Search Console, and set up a free **Google Business Profile**
    (the biggest local-SEO win for "barber Mt Atkinson").
 
