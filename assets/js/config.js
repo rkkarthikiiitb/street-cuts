@@ -39,7 +39,7 @@ window.STREET_CUTS_CONFIG = {
   instagramHandle: "@ben_street_cuts",                        // from Instagram
   // WhatsApp number in international format, digits only (no +, no spaces).
   // Used for the floating chat button and the "Send booking on WhatsApp" step.
-  whatsappNumber: "61449285742",                              // TEMP TEST number (Karthik). Switch back to Ben: "61474778708"
+  whatsappNumber: "61474778708",                              // Ben's WhatsApp number
 
   // Shop time zone. Booking times are always shown in Melbourne time (AEST, or AEDT in summer).
   timezone: "Australia/Melbourne",
