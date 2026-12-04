@@ -20,7 +20,7 @@ window.STREET_CUTS_CONFIG = {
 
   // Shows a slim "example content" banner across the top of every page.
   // Set to false once the details below are real.
-  demoBanner: true,
+  demoBanner: false,
 
   // Contact details. Lines marked EXAMPLE are placeholders; lines marked "from Instagram" are public info.
   // Shop address: supplied by the owner (Ben's location, "At the shop" bookings).
@@ -126,7 +126,7 @@ window.STREET_CUTS_CONFIG = {
       tags: ["Fades", "Classic cuts", "Beard trims"],                            // from Instagram bio
       workingDays: ["tue", "wed", "thu", "fri", "sat", "sun"],                   // EXAMPLE
       photo: "assets/img/barber-1.webp",
-      photoAlt: "Placeholder photo: a barber's tool belt holding scissors and combs"
+      photoAlt: "A barber's tool belt holding scissors and combs"
     }
   ],
 
@@ -140,16 +140,13 @@ window.STREET_CUTS_CONFIG = {
     { type: "photo", img: "assets/img/ig-taper-fade.webp", alt: "Side view of a fresh taper fade with a textured top, inside the Street Cutz van", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Matte Clay", price: 26, icon: "jar" },
     { type: "photo", img: "assets/img/ig-skin-fade-side.webp", alt: "Skin fade blended up the side, with the Street Cutz badge on the van wall behind", cut: "skin-fade", barber: "ben" },
-    { type: "review" },
     { type: "photo", img: "assets/img/ig-curly-skin-fade.webp", alt: "Back of a client's head showing a fade under curly hair and a tidy beard line", cut: "classic-cut", barber: "ben" },
     { type: "photo", img: "assets/img/ig-textured-crop.webp", alt: "Textured crop finished in the van, seen from behind in the red barber chair", cut: "classic-cut", barber: "ben" },
     { type: "product", name: "Beard Oil", price: 24, icon: "bottle" },
     { type: "photo", img: "assets/img/ig-skin-fade-back.webp", alt: "Clean skin fade from behind, with the van's mirrors and Street Cutz badge in view", cut: "skin-fade", barber: "ben" },
-    { type: "review" },
     { type: "photo", img: "assets/img/ig-van-fade.webp", alt: "Short textured cut with a mid fade, in front of the illuminated Street Cutz badge", cut: "skin-fade", barber: "ben" },
     { type: "product", name: "Sea Salt Spray", price: 22, icon: "bottle" },
     { type: "photo", img: "assets/img/ig-fringe-crop.webp", alt: "Dark fringe crop with a soft taper at the neck, finished in the van", cut: "classic-cut", barber: "ben" },
-    { type: "review" }
   ],
 
 };
